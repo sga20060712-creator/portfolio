@@ -176,10 +176,29 @@
                     </div>
                 </div>
 
-                <aside class="hero-panel" aria-label="Developer overview and geometric visual">
-                    <div class="hero-canvas-wrap">
+                <aside class="hero-panel" aria-label="Developer overview and animated visual">
+                    <div
+                        id="hero-media-trigger"
+                        class="hero-canvas-wrap hero-canvas-wrap--interactive"
+                        role="button"
+                        tabindex="0"
+                        aria-label="Open animated preview video"
+                    >
                         <canvas id="hero-3d-canvas" aria-hidden="true"></canvas>
-                        <span class="hero-canvas-badge">three.js · geometric lattice</span>
+                        <video
+                            id="hero-preview-video"
+                            class="hero-preview-video"
+                            autoplay
+                            loop
+                            muted
+                            playsinline
+                            preload="metadata"
+                            aria-hidden="true"
+                        >
+                            <source src="assets/canva-animation.mp4" type="video/mp4">
+                        </video>
+                        <span id="hero-media-badge" class="hero-canvas-badge">canva · motion loop</span>
+                        <span id="hero-media-expand" class="hero-media-expand">Expand ↗</span>
                     </div>
 
                     <div class="hero-profile-row">
@@ -602,12 +621,70 @@
         </div>
     </div>
 
+    <!-- Animated Video Lightbox Modal -->
+    <div
+        id="video-modal"
+        class="modal-backdrop"
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="video-modal-title"
+        aria-hidden="true"
+    >
+        <div class="modal-panel video-modal-panel">
+            <div class="modal-header">
+                <div>
+                    <span class="project-category-badge">canva · mp4</span>
+                    <h2 id="video-modal-title" class="modal-title">Interactive Motion Preview</h2>
+                </div>
+                <button
+                    type="button"
+                    id="video-modal-close-btn"
+                    class="icon-btn"
+                    aria-label="Close video player"
+                >
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                        <path d="M18 6L6 18M6 6l12 12"/>
+                    </svg>
+                </button>
+            </div>
+
+            <div class="modal-video-stage">
+                <video
+                    id="modal-video-player"
+                    class="modal-video-player"
+                    loop
+                    muted
+                    playsinline
+                    preload="metadata"
+                >
+                    <source src="assets/canva-animation.mp4" type="video/mp4">
+                </video>
+                <div id="modal-video-fallback" class="modal-video-fallback" style="display: none;">
+                    <p>Video preview unavailable (`assets/canva-animation.mp4` could not be loaded).</p>
+                </div>
+            </div>
+
+            <div id="video-controls-bar" class="video-controls-bar">
+                <button type="button" id="video-play-toggle" class="btn btn-sm btn-secondary" aria-pressed="true">
+                    Pause
+                </button>
+                <button type="button" id="video-mute-toggle" class="btn btn-sm btn-ghost" aria-pressed="false">
+                    Sound: Off
+                </button>
+                <button type="button" id="video-replay-btn" class="btn btn-sm btn-ghost">
+                    Replay
+                </button>
+            </div>
+        </div>
+    </div>
+
     <script defer src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
     <script defer src="js/data.js"></script>
     <script defer src="js/modal.js"></script>
     <script defer src="js/projects.js"></script>
     <script defer src="js/sections.js"></script>
     <script defer src="js/hero-canvas.js"></script>
+    <script defer src="js/hero-video.js"></script>
     <script defer src="js/ui.js"></script>
     <script defer src="script.js"></script>
 </body>

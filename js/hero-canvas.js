@@ -106,8 +106,10 @@
             global.addEventListener('resize', handleResize);
         }
 
+        let externalPause = false;
+
         function animate() {
-            if (prefersReducedMotion || document.hidden) {
+            if (externalPause || prefersReducedMotion || document.hidden) {
                 rafId = null;
                 return;
             }
@@ -125,7 +127,7 @@
         }
 
         function syncPlayback() {
-            if (prefersReducedMotion || document.hidden) {
+            if (externalPause || prefersReducedMotion || document.hidden) {
                 if (rafId !== null) {
                     global.cancelAnimationFrame(rafId);
                     rafId = null;
@@ -144,6 +146,13 @@
         document.addEventListener('visibilitychange', syncPlayback);
 
         syncPlayback();
+
+        return {
+            setPaused: function (paused) {
+                externalPause = Boolean(paused);
+                syncPlayback();
+            }
+        };
     }
 
     global.PortfolioHeroCanvas = {

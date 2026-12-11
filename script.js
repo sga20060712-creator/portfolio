@@ -12,8 +12,12 @@
             global.PortfolioSections.init();
         }
 
-        if (global.PortfolioHeroCanvas) {
-            global.PortfolioHeroCanvas.init();
+        const heroCanvasController = global.PortfolioHeroCanvas
+            ? global.PortfolioHeroCanvas.init()
+            : null;
+
+        if (global.PortfolioHeroVideo) {
+            global.PortfolioHeroVideo.init(heroCanvasController);
         }
 
         if (global.PortfolioUI) {
