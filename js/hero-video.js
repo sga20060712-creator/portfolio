@@ -1,7 +1,7 @@
 (function (global) {
     'use strict';
 
-    function initHeroVideo(heroCanvasController) {
+    function initHeroVideo() {
         const trigger = document.getElementById('hero-media-trigger');
         const previewVideo = document.getElementById('hero-preview-video');
         const badge = document.getElementById('hero-media-badge');
@@ -35,11 +35,8 @@
             videoAvailable = false;
             previewVideo.style.display = 'none';
             trigger.classList.add('is-fallback');
-            if (badge) badge.textContent = 'three.js · geometric lattice';
+            if (badge) badge.textContent = 'video unavailable';
             if (expandPill) expandPill.textContent = 'Preview';
-            if (heroCanvasController && typeof heroCanvasController.setPaused === 'function') {
-                heroCanvasController.setPaused(false);
-            }
         }
 
         function activateVideo() {
@@ -48,9 +45,6 @@
             trigger.classList.remove('is-fallback');
             if (badge) badge.textContent = 'canva · motion loop';
             if (expandPill) expandPill.textContent = 'Expand ↗';
-            if (heroCanvasController && typeof heroCanvasController.setPaused === 'function') {
-                heroCanvasController.setPaused(true);
-            }
             if (prefersReducedMotion) {
                 previewVideo.pause();
             } else {

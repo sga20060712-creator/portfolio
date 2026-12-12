@@ -8,31 +8,31 @@
         const root = document.documentElement;
 
         function applyTheme(theme) {
-            if (theme === 'light') {
-                root.setAttribute('data-theme', 'light');
+            if (theme === 'cobalt') {
+                root.setAttribute('data-theme', 'cobalt');
                 if (sunIcon) sunIcon.style.display = 'none';
                 if (moonIcon) moonIcon.style.display = 'block';
-                if (toggleBtn) toggleBtn.setAttribute('aria-label', 'Switch to dark theme');
+                if (toggleBtn) toggleBtn.setAttribute('aria-label', 'Switch to sunset portal theme');
             } else {
                 root.removeAttribute('data-theme');
                 if (sunIcon) sunIcon.style.display = 'block';
                 if (moonIcon) moonIcon.style.display = 'none';
-                if (toggleBtn) toggleBtn.setAttribute('aria-label', 'Switch to light theme');
+                if (toggleBtn) toggleBtn.setAttribute('aria-label', 'Switch to cobalt theme');
             }
         }
 
-        let savedTheme = 'dark';
+        let savedTheme = 'sunset';
         try {
-            savedTheme = global.localStorage.getItem('portfolio-theme') || 'dark';
+            savedTheme = global.localStorage.getItem('portfolio-theme') || 'sunset';
         } catch (err) {
-            savedTheme = 'dark';
+            savedTheme = 'sunset';
         }
         applyTheme(savedTheme);
 
         if (toggleBtn) {
             toggleBtn.addEventListener('click', function () {
-                const current = root.getAttribute('data-theme') === 'light' ? 'light' : 'dark';
-                const next = current === 'light' ? 'dark' : 'light';
+                const current = root.getAttribute('data-theme') === 'cobalt' ? 'cobalt' : 'sunset';
+                const next = current === 'cobalt' ? 'sunset' : 'cobalt';
                 applyTheme(next);
                 try {
                     global.localStorage.setItem('portfolio-theme', next);
@@ -187,16 +187,200 @@
         });
     }
 
-    function initCursorSpotlight() {
+    function initPortalScene() {
         const root = document.documentElement;
-        if (!root) return;
-        root.style.setProperty('--mx', '50vw');
-        root.style.setProperty('--my', '30vh');
+        const camera = document.getElementById('portal-camera');
+        const dustHost = document.getElementById('portal-dust');
+        const heroVideo = document.getElementById('heroVideo');
+        const loopFade = document.getElementById('video-loop-fade');
+        const motionQuery = global.matchMedia ? global.matchMedia('(prefers-reduced-motion: reduce)') : null;
+        let prefersReduced = Boolean(motionQuery && motionQuery.matches);
+        const conn = global.navigator && global.navigator.connection;
+        const saveData = Boolean(conn && conn.saveData);
+        let videoError = false;
 
-        global.addEventListener('pointermove', function (event) {
-            root.style.setProperty('--mx', event.clientX + 'px');
-            root.style.setProperty('--my', event.clientY + 'px');
-        }, { passive: true });
+        function safePlayVideo(v) {
+            if (!v || typeof v.play !== 'function') return;
+            const p = v.play();
+            if (p && typeof p.catch === 'function') p.catch(function () {});
+        }
+
+        function syncHeroVideoState() {
+            if (!heroVideo) return;
+            if (videoError || prefersReduced || saveData) {
+                heroVideo.removeAttribute('autoplay');
+                if (typeof heroVideo.pause === 'function') heroVideo.pause();
+                heroVideo.classList.remove('is-ready');
+                if (loopFade) loopFade.classList.remove('is-fading');
+                return;
+            }
+            heroVideo.playbackRate = 1;
+            if (document.hidden) {
+                if (typeof heroVideo.pause === 'function') heroVideo.pause();
+            } else {
+                safePlayVideo(heroVideo);
+            }
+        }
+
+        if (heroVideo) {
+            heroVideo.playbackRate = 1;
+
+            if (prefersReduced || saveData) {
+                heroVideo.removeAttribute('autoplay');
+                if (typeof heroVideo.pause === 'function') heroVideo.pause();
+            } else {
+                if (heroVideo.readyState >= 3) {
+                    heroVideo.classList.add('is-ready');
+                }
+                heroVideo.addEventListener('canplay', function () {
+                    if (!prefersReduced && !saveData && !videoError) {
+                        heroVideo.classList.add('is-ready');
+                    }
+                });
+                safePlayVideo(heroVideo);
+            }
+
+            const handleVideoError = function () {
+                videoError = true;
+                heroVideo.classList.remove('is-ready');
+                if (loopFade) loopFade.classList.remove('is-fading');
+            };
+            heroVideo.addEventListener('error', handleVideoError);
+            const sourceEl = heroVideo.querySelector('source');
+            if (sourceEl) sourceEl.addEventListener('error', handleVideoError);
+
+            heroVideo.addEventListener('timeupdate', function () {
+                if (!loopFade || !heroVideo.duration || heroVideo.duration <= 1.4) return;
+                const remaining = heroVideo.duration - heroVideo.currentTime;
+                if (remaining <= 0.7) {
+                    loopFade.classList.add('is-fading');
+                } else {
+                    loopFade.classList.remove('is-fading');
+                }
+            });
+
+            document.addEventListener('visibilitychange', syncHeroVideoState);
+
+            if (motionQuery && typeof motionQuery.addEventListener === 'function') {
+                motionQuery.addEventListener('change', function (event) {
+                    prefersReduced = event.matches;
+                    syncHeroVideoState();
+                    if (prefersReduced && dustHost) {
+                        dustHost.innerHTML = '';
+                    }
+                });
+            }
+        }
+
+        if (dustHost && !prefersReduced) {
+            const particles = [];
+            for (let i = 0; i < 20; i++) {
+                const left = (4 + ((i * 41) % 92)).toFixed(1);
+                const size = (2 + (i % 3)).toFixed(0);
+                const dur = (7 + ((i * 1.7) % 8)).toFixed(2);
+                const delay = (-((i * 1.3) % 12)).toFixed(2);
+                particles.push(
+                    `<span class="dust-speck" style="left:${left}%;width:${size}px;height:${size}px;animation-duration:${dur}s;animation-delay:${delay}s;"></span>`
+                );
+            }
+            dustHost.innerHTML = particles.join('');
+        }
+
+        if (camera && !prefersReduced) {
+            root.style.setProperty('--px', '0px');
+            root.style.setProperty('--py', '0px');
+            global.addEventListener('pointermove', function (event) {
+                if (prefersReduced) return;
+                const nx = (event.clientX / Math.max(global.innerWidth || 1, 1)) - 0.5;
+                const ny = (event.clientY / Math.max(global.innerHeight || 1, 1)) - 0.5;
+                root.style.setProperty('--px', (nx * -14).toFixed(2) + 'px');
+                root.style.setProperty('--py', (ny * -9).toFixed(2) + 'px');
+            }, { passive: true });
+        }
+    }
+
+    function initHeroSteps() {
+        const data = global.PortfolioData;
+        const stepsBar = document.getElementById('hero-steps-bar');
+        const prefersReduced = global.matchMedia && global.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+        if (stepsBar && data) {
+            const stepMeta = [
+                {
+                    title: data.PROJECT_CATEGORIES[1] || 'AI & Machine Learning',
+                    desc: 'Vision, NLP & diagnostic pipelines',
+                    icon: '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 2a4 4 0 0 1 4 4v2h2a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2v-8a2 2 0 0 1 2-2h2V6a4 4 0 0 1 4-4z"/></svg>'
+                },
+                {
+                    title: data.PROJECT_CATEGORIES[2] || 'Full-Stack Development',
+                    desc: 'FastAPI, Flask & React platforms',
+                    icon: '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/></svg>'
+                },
+                {
+                    title: data.PROJECT_CATEGORIES[3] || 'Robotics & Simulation',
+                    desc: 'Three.js kinematics & physics',
+                    icon: '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 2l9 4.9V17L12 22l-9-4.9V7z"/></svg>'
+                },
+                {
+                    title: data.PROJECT_CATEGORIES[4] || 'Games & 3D Graphics',
+                    desc: 'OpenGL shaders & 120 Hz rigid body',
+                    icon: '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><polygon points="12 2 22 8.5 22 15.5 12 22 2 15.5 2 8.5 12 2"/></svg>'
+                }
+            ];
+
+            stepsBar.innerHTML = stepMeta.map((step, i) => `
+                <button
+                    type="button"
+                    class="hero-step-cell ${i === 0 ? 'is-active' : ''}"
+                    data-step-idx="${i}"
+                    data-filter-category="${step.title}"
+                    aria-label="Explore ${step.title} projects"
+                >
+                    <div class="hero-step-tile">${step.icon}</div>
+                    <div class="hero-step-copy">
+                        <div class="hero-step-title">${step.title}</div>
+                        <div class="hero-step-desc">${step.desc}</div>
+                    </div>
+                </button>
+                ${i < stepMeta.length - 1 ? '<span class="hero-step-sep" aria-hidden="true">›</span>' : ''}
+            `).join('') + '<span class="hero-steps-flow" aria-hidden="true"></span>';
+
+            const cells = Array.from(stepsBar.querySelectorAll('.hero-step-cell'));
+            let activeIdx = 0;
+
+            function setActiveStep(idx) {
+                activeIdx = idx;
+                cells.forEach((c, i) => c.classList.toggle('is-active', i === idx));
+            }
+
+            cells.forEach((cell, idx) => {
+                cell.addEventListener('pointerenter', function () {
+                    setActiveStep(idx);
+                });
+                cell.addEventListener('click', function () {
+                    setActiveStep(idx);
+                    const category = cell.getAttribute('data-filter-category');
+                    const tabsContainer = document.getElementById('project-filter-tabs');
+                    if (tabsContainer && category) {
+                        const matchingTab = Array.from(tabsContainer.querySelectorAll('.filter-tab'))
+                            .find((tab) => tab.getAttribute('data-category') === category);
+                        if (matchingTab) {
+                            matchingTab.click();
+                        }
+                    }
+                    const projectsSection = document.getElementById('projects');
+                    if (projectsSection && typeof projectsSection.scrollIntoView === 'function') {
+                        projectsSection.scrollIntoView({ behavior: prefersReduced ? 'auto' : 'smooth' });
+                    }
+                });
+            });
+
+            if (!prefersReduced && cells.length > 1) {
+                global.setInterval(function () {
+                    setActiveStep((activeIdx + 1) % cells.length);
+                }, 2800);
+            }
+        }
     }
 
     function initScrollReveal() {
@@ -233,7 +417,8 @@
         initActiveNavObserver();
         initCopyButtons();
         initContactForm();
-        initCursorSpotlight();
+        initPortalScene();
+        initHeroSteps();
         initScrollReveal();
     }
 

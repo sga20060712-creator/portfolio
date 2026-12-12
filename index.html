@@ -18,14 +18,44 @@
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&family=Unbounded:wght@500;800&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
     <a class="skip-link" href="#main-content">Skip to main content</a>
 
-    <div class="film-grain" aria-hidden="true"></div>
-    <div class="cursor-spotlight" aria-hidden="true"></div>
+    <!-- Fixed Video and Geometry Background (z-index 0) -->
+    <div class="portal-backdrop" aria-hidden="true">
+        <div class="portal-camera" id="portal-camera">
+            <img
+                src="assets/hero-poster.jpg"
+                alt=""
+                class="hero-video-poster"
+                aria-hidden="true"
+            >
+            <video
+                id="heroVideo"
+                class="portal-bg-video"
+                autoplay
+                muted
+                loop
+                playsinline
+                preload="auto"
+                poster="assets/hero-poster.jpg"
+                disablepictureinpicture
+                aria-hidden="true"
+            >
+                <source src="assets/hero.mp4" type="video/mp4">
+            </video>
+        </div>
+
+        <div id="video-loop-fade" class="video-loop-fade"></div>
+
+        <!-- Readability Overlays & Golden Dust Particles -->
+        <div class="portal-shade"></div>
+        <div class="portal-dust" id="portal-dust"></div>
+    </div>
+
     <div class="bg-grid-layer" aria-hidden="true"></div>
     <div class="bg-glow-layer" aria-hidden="true"></div>
 
@@ -80,7 +110,7 @@
                     type="button"
                     id="theme-toggle-btn"
                     class="icon-btn"
-                    aria-label="Switch to light theme"
+                    aria-label="Switch to cobalt theme"
                     title="Toggle Theme"
                 >
                     <svg id="theme-icon-sun" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
@@ -129,68 +159,36 @@
     <main id="main-content">
         <!-- Hero Section -->
         <section id="home" class="hero-section">
-            <div class="hero-grid-bg" aria-hidden="true"></div>
-            <div class="hero-orb" aria-hidden="true"></div>
-            <div class="hero-scanline" aria-hidden="true"></div>
             <div class="container hero-grid">
                 <div class="hero-copy-col">
-                    <div class="status-pill">
-                        <span class="status-dot" aria-hidden="true"></span>
-                        <span>Active Focus · Building TruthLens &amp; Applied AI Systems</span>
-                    </div>
-
                     <div class="hero-headline-stack">
                         <h1 class="hero-title hero-line hero-line--1">
-                            <span class="hero-line-inner">Sanjay G</span>
+                            <span class="hero-line-inner">Build without <span class="hero-gradient-word">limits</span></span>
                         </h1>
-
-                        <p class="hero-subtitle-line hero-line hero-line--2">
-                            <span class="hero-line-inner">Computer Science and Engineering Student</span>
-                        </p>
-                        <p class="hero-tagline-line hero-line hero-line--3">
-                            <span class="hero-line-inner">Full-Stack Developer | Applied AI | Systems Builder</span>
-                        </p>
                     </div>
 
-                    <p class="hero-lead">
-                        Computer Science and Engineering undergraduate at Malnad College of Engineering, Hassan, focused on building practical software, applied machine learning systems, Python backends, and interactive 3D engineering tools.
+                    <p class="hero-lead">When human creativity meets AI, it comes with limitless possibilities.</p>
+
+                    <p class="hero-sublead">
+                        Where imagination leads and machine intelligence executes—turning bold ideas into working software that solves real-world problems. Engineering intelligent full-stack systems, medical diagnostic AI, and interactive 3D simulations from Malnad College of Engineering.
                     </p>
 
                     <div class="hero-actions">
-                        <a href="#projects" class="btn btn-primary">
+                        <a href="#projects" class="btn btn-primary btn-cta-arrow">
                             <span>View Projects</span>
-                            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
-                                <path d="M5 12h14M12 5l7 7-7 7"/>
-                            </svg>
+                            <span class="cta-arrow-chip" aria-hidden="true">
+                                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <path d="M5 12h14M12 5l7 7-7 7"/>
+                                </svg>
+                            </span>
                         </a>
-                        <a href="#contact" class="btn btn-secondary">Contact Me</a>
-                        <a href="resume.pdf" target="_blank" rel="noopener noreferrer" class="btn btn-ghost">Resume</a>
+                        <a href="#contact" class="hero-secondary-link">Contact Me</a>
+                        <a href="resume.pdf" target="_blank" rel="noopener noreferrer" class="btn btn-ghost btn-sm">Resume</a>
                     </div>
 
-                    <div class="hero-meta-row">
-                        <div class="hero-meta-item">
-                            <span class="hero-meta-label">Institution</span>
-                            <span class="hero-meta-value">Malnad College of Engineering, Hassan</span>
-                        </div>
-                        <div class="hero-meta-item">
-                            <span class="hero-meta-label">Core Stack</span>
-                            <span class="hero-meta-value">Python · Java · JavaScript · Three.js</span>
-                        </div>
-                        <div class="hero-meta-item">
-                            <span class="hero-meta-label">Fellowship</span>
-                            <span class="hero-meta-value">Bharat Unnati AI Fellowship</span>
-                        </div>
-                    </div>
                 </div>
 
-                <aside class="hero-panel" aria-label="Developer overview and animated visual">
-                    <div class="hero-detection-box" aria-hidden="true">
-                        <span class="det-corner det-corner--tl"></span>
-                        <span class="det-corner det-corner--tr"></span>
-                        <span class="det-corner det-corner--bl"></span>
-                        <span class="det-corner det-corner--br"></span>
-                        <span class="hero-detection-chip"></span>
-                    </div>
+                <aside class="hero-panel glass-surface" aria-label="Developer overview and animated visual">
                     <div
                         id="hero-media-trigger"
                         class="hero-canvas-wrap hero-canvas-wrap--interactive"
@@ -198,7 +196,6 @@
                         tabindex="0"
                         aria-label="Open animated preview video"
                     >
-                        <canvas id="hero-3d-canvas" aria-hidden="true"></canvas>
                         <video
                             id="hero-preview-video"
                             class="hero-preview-video"
@@ -227,21 +224,19 @@
                         <div class="hero-avatar-fallback" aria-hidden="true">SG</div>
                         <div>
                             <div class="hero-profile-name">Sanjay G</div>
-                            <div class="hero-profile-role">Computer Science &amp; Engineering Undergraduate</div>
+                            <div class="hero-profile-role">Computer Science &amp; Engineering in Artificial Intelligence & Machine Learning</div>
                         </div>
                     </div>
 
-                    <div class="hero-spec-list">
-                        <div class="hero-spec-item">
-                            <span class="hero-spec-key">focus</span>
-                            <span class="hero-spec-val">Full-Stack · Applied AI · Simulation</span>
-                        </div>
-                        <div class="hero-spec-item">
-                            <span class="hero-spec-key">backend</span>
-                            <span class="hero-spec-val">Python (Flask / FastAPI) · Spring Boot</span>
-                        </div>
-                    </div>
                 </aside>
+            </div>
+
+            <div class="hero-bottom-anchor">
+                <div class="container hero-steps-wrap">
+                    <div class="hero-steps-bar glass-surface" id="hero-steps-bar" role="navigation" aria-label="Jump to project categories"></div>
+                </div>
+
+                <div class="scroll-cue" aria-hidden="true"></div>
             </div>
         </section>
 
@@ -432,15 +427,12 @@
                     </p>
                 </div>
 
-                <div class="contact-hero-link-wrap">
-                    <a href="mailto:sga20060712@gmail.com" class="contact-display-link">sga20060712@gmail.com</a>
-                </div>
-
                 <div class="contact-grid">
                     <div class="contact-channels">
                         <div class="surface-card channel-row">
                             <div class="channel-meta">
                                 <div class="channel-label">Email</div>
+                                <a href="mailto:sga20060712@gmail.com" class="channel-value">sga20060712@gmail.com</a>
                             </div>
                             <div class="channel-actions">
                                 <button
@@ -696,12 +688,10 @@
         </div>
     </div>
 
-    <script defer src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
     <script defer src="js/data.js"></script>
     <script defer src="js/modal.js"></script>
     <script defer src="js/projects.js"></script>
     <script defer src="js/sections.js"></script>
-    <script defer src="js/hero-canvas.js"></script>
     <script defer src="js/hero-video.js"></script>
     <script defer src="js/ui.js"></script>
     <script defer src="script.js"></script>
