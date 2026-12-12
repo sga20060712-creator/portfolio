@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
     <meta name="description" content="Sanjay G — Computer Science and Engineering undergraduate at Malnad College of Engineering, Hassan. Full-Stack Developer, Applied AI, and Systems Builder.">
     <title>Sanjay G — Software &amp; Applied AI Engineer</title>
 
@@ -18,12 +18,14 @@
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&family=Unbounded:wght@500;800&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
     <a class="skip-link" href="#main-content">Skip to main content</a>
 
+    <div class="film-grain" aria-hidden="true"></div>
+    <div class="cursor-spotlight" aria-hidden="true"></div>
     <div class="bg-grid-layer" aria-hidden="true"></div>
     <div class="bg-glow-layer" aria-hidden="true"></div>
 
@@ -32,7 +34,7 @@
         <div class="container nav-inner">
             <a href="#home" class="brand-link" aria-label="Sanjay G Home">
                 <span class="brand-mark">SG</span>
-                <span>Sanjay G</span>
+                <span>Sanjay G</span><span class="brand-dot" aria-hidden="true"></span>
             </a>
 
             <nav aria-label="Primary Navigation">
@@ -127,23 +129,28 @@
     <main id="main-content">
         <!-- Hero Section -->
         <section id="home" class="hero-section">
+            <div class="hero-grid-bg" aria-hidden="true"></div>
+            <div class="hero-orb" aria-hidden="true"></div>
+            <div class="hero-scanline" aria-hidden="true"></div>
             <div class="container hero-grid">
-                <div>
+                <div class="hero-copy-col">
                     <div class="status-pill">
                         <span class="status-dot" aria-hidden="true"></span>
                         <span>Active Focus · Building TruthLens &amp; Applied AI Systems</span>
                     </div>
 
-                    <h1 class="hero-title">
-                        Sanjay G
-                    </h1>
+                    <div class="hero-headline-stack">
+                        <h1 class="hero-title hero-line hero-line--1">
+                            <span class="hero-line-inner">Sanjay G</span>
+                        </h1>
 
-                    <p class="mono" style="font-size: 0.9rem; color: var(--accent-soft); margin-bottom: 0.65rem;">
-                        Computer Science and Engineering Student
-                    </p>
-                    <p class="mono" style="font-size: 0.85rem; color: var(--text-primary); margin-bottom: 1.25rem;">
-                        Full-Stack Developer | Applied AI | Systems Builder
-                    </p>
+                        <p class="hero-subtitle-line hero-line hero-line--2">
+                            <span class="hero-line-inner">Computer Science and Engineering Student</span>
+                        </p>
+                        <p class="hero-tagline-line hero-line hero-line--3">
+                            <span class="hero-line-inner">Full-Stack Developer | Applied AI | Systems Builder</span>
+                        </p>
+                    </div>
 
                     <p class="hero-lead">
                         Computer Science and Engineering undergraduate at Malnad College of Engineering, Hassan, focused on building practical software, applied machine learning systems, Python backends, and interactive 3D engineering tools.
@@ -177,6 +184,13 @@
                 </div>
 
                 <aside class="hero-panel" aria-label="Developer overview and animated visual">
+                    <div class="hero-detection-box" aria-hidden="true">
+                        <span class="det-corner det-corner--tl"></span>
+                        <span class="det-corner det-corner--tr"></span>
+                        <span class="det-corner det-corner--bl"></span>
+                        <span class="det-corner det-corner--br"></span>
+                        <span class="hero-detection-chip"></span>
+                    </div>
                     <div
                         id="hero-media-trigger"
                         class="hero-canvas-wrap hero-canvas-wrap--interactive"
@@ -407,7 +421,8 @@
         </section>
 
         <!-- Contact Section -->
-        <section id="contact" class="section">
+        <section id="contact" class="section contact-section">
+            <div class="contact-bottom-glow" aria-hidden="true"></div>
             <div class="container">
                 <div class="section-header">
                     <span class="section-eyebrow">07 / Contact</span>
@@ -417,12 +432,15 @@
                     </p>
                 </div>
 
+                <div class="contact-hero-link-wrap">
+                    <a href="mailto:sga20060712@gmail.com" class="contact-display-link">sga20060712@gmail.com</a>
+                </div>
+
                 <div class="contact-grid">
                     <div class="contact-channels">
                         <div class="surface-card channel-row">
                             <div class="channel-meta">
                                 <div class="channel-label">Email</div>
-                                <div class="channel-value">sga20060712@gmail.com</div>
                             </div>
                             <div class="channel-actions">
                                 <button

@@ -12,7 +12,7 @@
         if (!container) return;
 
         container.innerHTML = items.map((item) => `
-            <article class="timeline-item">
+            <article class="timeline-item reveal">
                 <span class="timeline-marker" aria-hidden="true"></span>
                 <div class="surface-card experience-card">
                     <div class="exp-top">
@@ -34,7 +34,7 @@
         if (!container) return;
 
         container.innerHTML = items.map((item) => `
-            <article class="surface-card experience-card">
+            <article class="surface-card experience-card reveal">
                 <div class="exp-top">
                     <h3 class="exp-title">${escapeHtml(item.title)}</h3>
                 </div>
@@ -52,8 +52,8 @@
         if (!container) return;
 
         container.innerHTML = groups.map((group) => `
-            <div class="surface-card skill-group-card ${group.wide ? 'skill-group-card--wide' : ''}">
-                <div class="skill-group-header">
+            <div class="skill-row ${group.wide ? 'skill-group-card--wide' : ''}">
+                <div class="skill-row-head">
                     <h3 class="skill-group-title">${escapeHtml(group.title)}</h3>
                     <span class="skill-group-tag">${escapeHtml(group.tag)}</span>
                 </div>
@@ -69,7 +69,7 @@
         if (!container) return;
 
         container.innerHTML = records.map((record) => `
-            <article class="timeline-item">
+            <article class="timeline-item reveal">
                 <span class="timeline-marker" aria-hidden="true"></span>
                 <div class="surface-card edu-card">
                     <div class="edu-card-header">

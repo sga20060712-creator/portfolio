@@ -187,12 +187,54 @@
         });
     }
 
+    function initCursorSpotlight() {
+        const root = document.documentElement;
+        if (!root) return;
+        root.style.setProperty('--mx', '50vw');
+        root.style.setProperty('--my', '30vh');
+
+        global.addEventListener('pointermove', function (event) {
+            root.style.setProperty('--mx', event.clientX + 'px');
+            root.style.setProperty('--my', event.clientY + 'px');
+        }, { passive: true });
+    }
+
+    function initScrollReveal() {
+        const targets = Array.from(document.querySelectorAll(
+            '.section-header, .about-copy, .pillars-grid, .contact-grid, .skills-matrix, .reveal'
+        ));
+        if (!targets.length) return;
+
+        const prefersReduced = global.matchMedia && global.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        if (prefersReduced || typeof global.IntersectionObserver === 'undefined') {
+            targets.forEach((el) => el.classList.add('in'));
+            return;
+        }
+
+        targets.forEach((el) => el.classList.add('reveal'));
+
+        const observer = new global.IntersectionObserver(
+            function (entries, obs) {
+                entries.forEach((entry) => {
+                    if (!entry.isIntersecting) return;
+                    entry.target.classList.add('in');
+                    obs.unobserve(entry.target);
+                });
+            },
+            { threshold: 0.15 }
+        );
+
+        targets.forEach((el) => observer.observe(el));
+    }
+
     function initUI() {
         initThemeToggle();
         initMobileNav();
         initActiveNavObserver();
         initCopyButtons();
         initContactForm();
+        initCursorSpotlight();
+        initScrollReveal();
     }
 
     global.PortfolioUI = {

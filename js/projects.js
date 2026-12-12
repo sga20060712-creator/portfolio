@@ -7,7 +7,7 @@
         return div.innerHTML;
     }
 
-    function renderProjectCard(project, githubUrl) {
+    function renderProjectCard(project, githubUrl, idx, immediateReveal) {
         const stackHtml = project.stack
             .slice(0, 6)
             .map((tech) => `<span class="stack-badge">${escapeHtml(tech)}</span>`)
@@ -22,47 +22,59 @@
                   .join('')}</ul>`
             : '';
 
+        const glowX = 28 + ((idx * 19) % 44);
+        const glowY = 30 + ((idx * 23) % 40);
+
         return `
             <article
-                class="surface-card surface-card-interactive project-card"
+                class="surface-card surface-card-interactive project-card reveal${immediateReveal ? ' in' : ''}"
                 data-project-id="${escapeHtml(project.id)}"
             >
-                <div>
-                    <div class="project-card-top">
-                        <span class="project-category-badge">${escapeHtml(project.primaryCategory)}</span>
+                <div class="project-artwork" style="--x: ${glowX}%; --y: ${glowY}%;">
+                    <div class="project-artwork-glow" aria-hidden="true"></div>
+                    <div class="project-artwork-heatmap" aria-hidden="true"></div>
+                    <div class="project-artwork-top">
+                        <span class="project-index" aria-hidden="true">${escapeHtml(project.index)}</span>
                         <span class="status-badge status-badge--${escapeHtml(project.statusType)}">${escapeHtml(project.status)}</span>
                     </div>
-                    <h3 class="project-title">${escapeHtml(project.title)}</h3>
-                    <p class="project-summary">${escapeHtml(project.summary)}</p>
-                    ${featuresHtml}
-                </div>
-                <div>
-                    <div class="tag-row">
-                        ${stackHtml}${extraCount}
+                    <div class="project-artwork-bottom">
+                        <span class="project-category-badge">${escapeHtml(project.primaryCategory)}</span>
                     </div>
-                    <div class="project-card-footer">
-                        <button
-                            type="button"
-                            class="inspect-link"
-                            data-open-project="${escapeHtml(project.id)}"
-                        >
-                            <span>View Details</span>
-                            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
-                                <path d="M5 12h14M12 5l7 7-7 7"/>
-                            </svg>
-                        </button>
-                        <a
-                            href="${escapeHtml(project.repoUrl || githubUrl)}"
-                            target="_blank"
-                            rel="noopener noreferrer"
-                            class="project-ext-link"
-                            aria-label="Open GitHub repository for ${escapeHtml(project.title)}"
-                        >
-                            <span>GitHub</span>
-                            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
-                                <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6M15 3h6v6M10 14L21 3"/>
-                            </svg>
-                        </a>
+                </div>
+                <div class="project-body">
+                    <div>
+                        <h3 class="project-title">${escapeHtml(project.title)}</h3>
+                        <p class="project-summary">${escapeHtml(project.summary)}</p>
+                        ${featuresHtml}
+                    </div>
+                    <div>
+                        <div class="tag-row">
+                            ${stackHtml}${extraCount}
+                        </div>
+                        <div class="project-card-footer">
+                            <button
+                                type="button"
+                                class="inspect-link"
+                                data-open-project="${escapeHtml(project.id)}"
+                            >
+                                <span>View Details</span>
+                                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                                    <path d="M5 12h14M12 5l7 7-7 7"/>
+                                </svg>
+                            </button>
+                            <a
+                                href="${escapeHtml(project.repoUrl || githubUrl)}"
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                class="project-ext-link"
+                                aria-label="Open GitHub repository for ${escapeHtml(project.title)}"
+                            >
+                                <span>GitHub</span>
+                                <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                                    <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6M15 3h6v6M10 14L21 3"/>
+                                </svg>
+                            </a>
+                        </div>
                     </div>
                 </div>
             </article>
@@ -108,7 +120,7 @@
             }).join('');
         }
 
-        function renderCards() {
+        function renderCards(immediateReveal) {
             const visibleProjects = getFilteredProjects(activeCategory);
             const academicProjects = visibleProjects.filter((p) => p.track === 'academic');
             const realWorldProjects = visibleProjects.filter((p) => p.track === 'real-world');
@@ -128,15 +140,15 @@
             }
 
             academicList.innerHTML = academicProjects.length
-                ? academicProjects.map((p) => renderProjectCard(p, data.PROFILE.githubUrl)).join('')
+                ? academicProjects.map((p, idx) => renderProjectCard(p, data.PROFILE.githubUrl, idx, immediateReveal)).join('')
                 : '<div class="projects-empty-state">No academic projects match this category filter.</div>';
 
             realWorldList.innerHTML = realWorldProjects.length
-                ? realWorldProjects.map((p) => renderProjectCard(p, data.PROFILE.githubUrl)).join('')
+                ? realWorldProjects.map((p, idx) => renderProjectCard(p, data.PROFILE.githubUrl, idx, immediateReveal)).join('')
                 : '<div class="projects-empty-state">No real-world impact projects match this category filter.</div>';
 
             internshipList.innerHTML = internshipProjects.length
-                ? internshipProjects.map((p) => renderProjectCard(p, data.PROFILE.githubUrl)).join('')
+                ? internshipProjects.map((p, idx) => renderProjectCard(p, data.PROFILE.githubUrl, idx, immediateReveal)).join('')
                 : '<div class="projects-empty-state">No internship projects match this category filter.</div>';
         }
 
@@ -145,8 +157,20 @@
             if (!btn) return;
             activeCategory = btn.getAttribute('data-category') || 'All';
             renderTabs();
-            renderCards();
+            renderCards(true);
         });
+
+        columnsContainer.addEventListener('pointermove', function (event) {
+            const card = event.target.closest('.project-card');
+            if (!card) return;
+            const artwork = card.querySelector('.project-artwork');
+            if (!artwork) return;
+            const rect = artwork.getBoundingClientRect();
+            const x = Math.max(0, Math.min(100, ((event.clientX - rect.left) / Math.max(rect.width, 1)) * 100));
+            const y = Math.max(0, Math.min(100, ((event.clientY - rect.top) / Math.max(rect.height, 1)) * 100));
+            artwork.style.setProperty('--x', `${x.toFixed(1)}%`);
+            artwork.style.setProperty('--y', `${y.toFixed(1)}%`);
+        }, { passive: true });
 
         columnsContainer.addEventListener('click', function (event) {
             if (event.target.closest('.project-ext-link')) {
@@ -167,7 +191,7 @@
         });
 
         renderTabs();
-        renderCards();
+        renderCards(false);
     }
 
     global.PortfolioProjects = {
